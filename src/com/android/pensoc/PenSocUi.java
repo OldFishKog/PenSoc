@@ -7,12 +7,13 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 
-/** Fans the stylus battery state out to notifications, widget, QS tile and SystemUI. */
+/** Fans the stylus state out to notifications, widget, QS tile and SystemUI. */
 public final class PenSocUi {
     public static final String ACTION_PEN_STATE_CHANGED = "com.android.pensoc.action.PEN_STATE_CHANGED";
     public static final String EXTRA_SOC = "soc";
     public static final String EXTRA_PRESENT = "present";
     public static final String EXTRA_CHARGING = "charging";
+    public static final String EXTRA_TOUCHING = "touching";
 
     private static final String CHANNEL_ID = "pen_soc";
     private static final int NOTIF_LOW = 1;
@@ -26,11 +27,20 @@ public final class PenSocUi {
         updateNotifications(context, st);
     }
 
-    private static void broadcastState(Context context, PenSocState st) {
+    /** Called when a preference changed (threshold / always-show): refresh UI + notifications. */
+    public static void onSettingsChanged(Context context) {
+        PenSocState st = PenSocState.read();
+        broadcastState(context, st);
+        PenSocWidgetProvider.updateAll(context, st);
+        updateNotifications(context, st);
+    }
+
+    public static void broadcastState(Context context, PenSocState st) {
         Intent i = new Intent(ACTION_PEN_STATE_CHANGED)
                 .putExtra(EXTRA_SOC, st.soc)
                 .putExtra(EXTRA_PRESENT, st.present)
                 .putExtra(EXTRA_CHARGING, st.charging)
+                .putExtra(EXTRA_TOUCHING, st.touching)
                 .setPackage("com.android.systemui");
         try {
             context.sendBroadcast(i);
@@ -64,13 +74,16 @@ public final class PenSocUi {
         NotificationManager m = nm(c);
         if (m == null) return;
         ensureChannel(c);
+        final int threshold = PenSocPrefs.getLowThreshold(c);
+        final int progress = st.isValid() ? st.soc : 0;
 
-        if (st.isLow()) {
+        if (st.isLow(threshold)) {
             Notification n = new Notification.Builder(c, CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_pen)
                     .setContentTitle(c.getString(R.string.notif_low_title))
                     .setContentText(c.getString(R.string.notif_low_text, st.soc))
                     .setContentIntent(contentIntent(c))
+                    .setProgress(100, progress, false)
                     .setAutoCancel(true)
                     .setCategory(Notification.CATEGORY_STATUS)
                     .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -90,6 +103,7 @@ public final class PenSocUi {
                     .setContentTitle(title)
                     .setContentText(text)
                     .setContentIntent(contentIntent(c))
+                    .setProgress(100, progress, false)
                     .setOngoing(true)
                     .setOnlyAlertOnce(true)
                     .setCategory(Notification.CATEGORY_STATUS)

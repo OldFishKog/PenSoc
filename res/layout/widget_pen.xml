@@ -6,20 +6,27 @@
     android:background="@drawable/widget_bg"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="10dp">
+    android:padding="12dp">
 
-    <ImageView
-        android:id="@+id/widget_icon"
-        android:layout_width="26dp"
-        android:layout_height="26dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/ic_pen"
-        android:tint="#FFFFFFFF" />
+    <FrameLayout
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/widget_icon_bg">
+
+        <ImageView
+            android:id="@+id/widget_icon"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_pen"
+            android:tint="@color/pen_widget_text" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
+        android:layout_marginStart="12dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -27,18 +34,30 @@
             android:id="@+id/widget_soc"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:includeFontPadding="false"
             android:singleLine="true"
             android:text="@string/widget_placeholder"
-            android:textColor="#FFFFFFFF"
-            android:textSize="18sp"
+            android:textColor="@color/pen_widget_text"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:includeFontPadding="false"
             android:singleLine="true"
-            android:textColor="#B3FFFFFF"
-            android:textSize="11sp" />
+            android:textColor="@color/pen_widget_text2"
+            android:textSize="12sp" />
+
+        <ProgressBar
+            android:id="@+id/widget_progress"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="8dp"
+            android:max="100"
+            android:progressDrawable="@drawable/widget_progress" />
     </LinearLayout>
 </LinearLayout>

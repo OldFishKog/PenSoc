@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="back">Back</string>
     <string name="app_name">Stylus</string>
+    <string name="back">Back</string>
     <string name="tile_label">Stylus</string>
     <string name="widget_desc">Stylus battery level</string>
     <string name="widget_placeholder">--</string>
+    <string name="widget_preview_soc">100%</string>
+    <string name="widget_preview_status">Not charging</string>
     <string name="status_charging">Charging</string>
     <string name="status_attached">Attached</string>
     <string name="status_idle">Not charging</string>
     <string name="status_unknown">Unknown</string>
+    <string name="hero_caption">Stylus battery</string>
+    <string name="section_prefs">Preferences</string>
+    <string name="always_show_title">Always show battery</string>
+    <string name="always_show_summary">When on, the battery stays in the status bar whether the stylus is lifted or resting. When off, it only appears while the tip touches the screen.</string>
+    <string name="threshold_title">Low battery alert</string>
+    <string name="threshold_summary">Notify when the battery drops below this level</string>
+    <string name="threshold_dialog_title">Low battery alert</string>
+    <string name="threshold_dialog_summary">Choose the battery level that triggers a low-battery notification</string>
     <string name="threshold_note">Low battery alert at %1$d%%</string>
     <string name="page_hint">Tip: add the Stylus widget to your home screen, or add the Stylus tile to Quick Settings for quick access.</string>
     <string name="notif_channel">Stylus battery</string>

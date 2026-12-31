@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="back">返回</string>
     <string name="app_name">手写笔</string>
+    <string name="back">返回</string>
     <string name="tile_label">手写笔</string>
     <string name="widget_desc">手写笔电量</string>
     <string name="widget_placeholder">--</string>
+    <string name="widget_preview_soc">100%</string>
+    <string name="widget_preview_status">未充电</string>
     <string name="status_charging">充电中</string>
     <string name="status_attached">已吸附</string>
     <string name="status_idle">未充电</string>
     <string name="status_unknown">未知</string>
+    <string name="hero_caption">手写笔电量</string>
+    <string name="section_prefs">偏好设置</string>
+    <string name="always_show_title">始终显示电量</string>
+    <string name="always_show_summary">开启后，无论拿起还是放下笔，状态栏都显示电量；关闭后，仅在笔尖接触屏幕时显示电量。</string>
+    <string name="threshold_title">低电量提醒</string>
+    <string name="threshold_summary">电量低于此值时发送通知</string>
+    <string name="threshold_dialog_title">低电量提醒</string>
+    <string name="threshold_dialog_summary">选择触发低电量通知的电量阈值</string>
     <string name="threshold_note">低电量提醒阈值 %1$d%%</string>
     <string name="page_hint">提示：可在桌面添加「手写笔」小部件，或在快捷设置里添加「手写笔」磁贴。</string>
     <string name="notif_channel">手写笔电量</string>
