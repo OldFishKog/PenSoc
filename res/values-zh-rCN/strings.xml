@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+    <string name="app_name">手写笔</string>
+    <string name="tile_label">手写笔</string>
+    <string name="widget_desc">手写笔电量</string>
+    <string name="widget_placeholder">--</string>
+    <string name="status_charging">充电中</string>
+    <string name="status_attached">已吸附</string>
+    <string name="status_idle">未充电</string>
+    <string name="status_unknown">未知</string>
+    <string name="threshold_note">低电量提醒阈值 %1$d%%</string>
+    <string name="page_hint">提示：可在桌面添加「手写笔」小部件，或在快捷设置里添加「手写笔」磁贴。</string>
+    <string name="notif_channel">手写笔电量</string>
+    <string name="notif_channel_desc">手写笔充电与低电量提醒</string>
+    <string name="notif_low_title">手写笔电量低</string>
+    <string name="notif_low_text">手写笔电量仅剩 %1$d%%，请尽快充电。</string>
+    <string name="notif_charging_title">手写笔充电中</string>
+    <string name="notif_present_title">手写笔已吸附</string>
+    <string name="notif_charging_text">手写笔电量：%1$d%%</string>
+    <string name="notif_charging_text_unknown">手写笔电量：--</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+    <string name="app_name">Stylus</string>
+    <string name="tile_label">Stylus</string>
+    <string name="widget_desc">Stylus battery level</string>
+    <string name="widget_placeholder">--</string>
+    <string name="status_charging">Charging</string>
+    <string name="status_attached">Attached</string>
+    <string name="status_idle">Not charging</string>
+    <string name="status_unknown">Unknown</string>
+    <string name="threshold_note">Low battery alert at %1$d%%</string>
+    <string name="page_hint">Tip: add the Stylus widget to your home screen, or add the Stylus tile to Quick Settings for quick access.</string>
+    <string name="notif_channel">Stylus battery</string>
+    <string name="notif_channel_desc">Stylus charging and low-battery alerts</string>
+    <string name="notif_low_title">Stylus battery low</string>
+    <string name="notif_low_text">Stylus battery is at %1$d%%. Charge it soon.</string>
+    <string name="notif_charging_title">Stylus charging</string>
+    <string name="notif_present_title">Stylus attached</string>
+    <string name="notif_charging_text">Stylus battery: %1$d%%</string>
+    <string name="notif_charging_text_unknown">Stylus battery: --</string>
+</resources>
