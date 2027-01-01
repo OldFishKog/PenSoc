@@ -14,7 +14,7 @@
     <string name="hero_caption">Stylus battery</string>
     <string name="section_prefs">Preferences</string>
     <string name="always_show_title">Always show battery</string>
-    <string name="always_show_summary">When on, the battery stays in the status bar whether the stylus is lifted or resting. When off, it only appears while the tip touches the screen.</string>
+    <string name="always_show_summary">When on, the battery stays in the status bar whether the stylus is lifted or resting. When off, it only appears while the stylus is attached to the side charging contacts on the tablet.</string>
     <string name="threshold_title">Low battery alert</string>
     <string name="threshold_summary">Notify when the battery drops below this level</string>
     <string name="threshold_dialog_title">Low battery alert</string>

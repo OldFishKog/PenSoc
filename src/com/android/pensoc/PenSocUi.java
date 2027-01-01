@@ -13,7 +13,6 @@ public final class PenSocUi {
     public static final String EXTRA_SOC = "soc";
     public static final String EXTRA_PRESENT = "present";
     public static final String EXTRA_CHARGING = "charging";
-    public static final String EXTRA_TOUCHING = "touching";
 
     private static final String CHANNEL_ID = "pen_soc";
     private static final int NOTIF_LOW = 1;
@@ -40,7 +39,6 @@ public final class PenSocUi {
                 .putExtra(EXTRA_SOC, st.soc)
                 .putExtra(EXTRA_PRESENT, st.present)
                 .putExtra(EXTRA_CHARGING, st.charging)
-                .putExtra(EXTRA_TOUCHING, st.touching)
                 .setPackage("com.android.systemui");
         try {
             context.sendBroadcast(i);

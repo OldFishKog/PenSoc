@@ -14,7 +14,7 @@
     <string name="hero_caption">手写笔电量</string>
     <string name="section_prefs">偏好设置</string>
     <string name="always_show_title">始终显示电量</string>
-    <string name="always_show_summary">开启后，无论拿起还是放下笔，状态栏都显示电量；关闭后，仅在笔尖接触屏幕时显示电量。</string>
+    <string name="always_show_summary">开启后，无论拿起还是放下笔，状态栏都显示电量；关闭后，仅在手写笔吸附在平板侧面充电触点（充电位）时显示电量。</string>
     <string name="threshold_title">低电量提醒</string>
     <string name="threshold_summary">电量低于此值时发送通知</string>
     <string name="threshold_dialog_title">低电量提醒</string>

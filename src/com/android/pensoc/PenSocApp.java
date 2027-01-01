@@ -7,7 +7,6 @@ import android.content.Context;
 public class PenSocApp extends Application {
     private static final String TAG = "PenSoc";
     private static final long POLL_MS = 3000;
-    private static final long TOUCH_POLL_MS = 150;
 
     private static volatile Context sAppCtx;
     private static volatile boolean sStarted;
@@ -48,29 +47,5 @@ public class PenSocApp extends Application {
         t.setDaemon(true);
         t.start();
 
-        // Pen-tip contact (BTN_TOUCH) changes must reach SystemUI quickly so that
-        // the "only while touching" status bar mode reacts immediately.
-        Thread touchWatcher = new Thread(() -> {
-            boolean last = false;
-            while (true) {
-                boolean touching = "1".equals(
-                        android.os.SystemProperties.get("persist.sys.pen_touching", "0"));
-                if (touching != last) {
-                    last = touching;
-                    try {
-                        PenSocUi.broadcastState(sAppCtx, PenSocState.read());
-                    } catch (Throwable e) {
-                        android.util.Log.w(TAG, "touch broadcast failed", e);
-                    }
-                }
-                try {
-                    Thread.sleep(TOUCH_POLL_MS);
-                } catch (InterruptedException e) {
-                    // ignore
-                }
-            }
-        }, "pen-soc-touch");
-        touchWatcher.setDaemon(true);
-        touchWatcher.start();
     }
 }
